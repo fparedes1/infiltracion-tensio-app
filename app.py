@@ -12,11 +12,11 @@ FONT_NAME = "Arial"
 
 plt.rcParams["font.family"] = "sans-serif"
 plt.rcParams["font.sans-serif"] = [FONT_NAME, "Helvetica Neue", "DejaVu Sans"]
-plt.rcParams["axes.titlesize"] = 12
-plt.rcParams["axes.labelsize"] = 11
-plt.rcParams["xtick.labelsize"] = 10
-plt.rcParams["ytick.labelsize"] = 10
-plt.rcParams["legend.fontsize"] = 10
+plt.rcParams["axes.titlesize"] = 12.5
+plt.rcParams["axes.labelsize"] = 10.5
+plt.rcParams["xtick.labelsize"] = 9.5
+plt.rcParams["ytick.labelsize"] = 9.5
+plt.rcParams["legend.fontsize"] = 9.5
 plt.rcParams["mathtext.fontset"] = "custom"
 plt.rcParams["mathtext.rm"] = FONT_NAME
 plt.rcParams["mathtext.it"] = f"{FONT_NAME}:italic"
@@ -30,7 +30,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Identidad visual alineada con el encabezado institucional de referencia
+# Identidad visual alineada con el encabezado institucional y proporciones de referencia
 st.markdown(
     """
     <style>
@@ -96,40 +96,85 @@ st.markdown(
         color: #E2EAF2 !important;
         margin: 0 !important;
         padding: 0 !important;
-        font-size: 0.98rem !important;
+        font-size: 0.96rem !important;
         font-weight: 400 !important;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
-    h1, h2, h3 {
+    /* Escala tipográfica relativa coherente con la imagen de referencia */
+    h1, [data-testid="stHeading"] h1 {
         background-color: transparent !important;
-        color: #3B5570 !important;
+        color: #2B3A4A !important;
+        font-size: 1.75rem !important;
+        font-weight: 700 !important;
+        line-height: 1.2 !important;
+        margin-top: 0.35rem !important;
+        margin-bottom: 0.65rem !important;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
+    h2, [data-testid="stHeading"] h2 {
+        background-color: transparent !important;
+        color: #2B3A4A !important;
+        font-size: 1.32rem !important;
+        font-weight: 700 !important;
+        line-height: 1.25 !important;
+        margin-top: 1.15rem !important;
+        margin-bottom: 0.45rem !important;
+        font-family: Arial, "Helvetica Neue", sans-serif !important;
+    }
+    h3, [data-testid="stHeading"] h3 {
+        background-color: transparent !important;
+        color: #2B3A4A !important;
+        font-size: 1.12rem !important;
+        font-weight: 700 !important;
+        line-height: 1.3 !important;
+        margin-top: 0.95rem !important;
+        margin-bottom: 0.35rem !important;
+        font-family: Arial, "Helvetica Neue", sans-serif !important;
+    }
+    .stMarkdown p, .stMarkdown li {
+        font-size: 0.94rem !important;
+        line-height: 1.52 !important;
+        color: #334155 !important;
+    }
+    /* Pestañas: indicador azul fuerte y texto azul al seleccionar */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 22px;
+        gap: 20px;
         background-color: transparent !important;
         border-bottom: 1px solid #CBD5E1;
-        padding: 0 0 2px 0;
-        margin-bottom: 14px;
+        padding: 0 !important;
+        margin-bottom: 16px;
     }
     .stTabs [data-baseweb="tab"] {
         background-color: transparent !important;
         color: #475569 !important;
         border-radius: 0 !important;
-        padding: 8px 2px !important;
+        padding: 8px 4px !important;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
         font-weight: 500;
-        font-size: 0.98rem;
-        border-bottom: 2px solid transparent !important;
+        font-size: 0.94rem !important;
+        border-bottom: 3px solid transparent !important;
     }
+    .stTabs [data-baseweb="tab"]:hover {
+        color: #1D4ED8 !important;
+    }
+    .stTabs [data-baseweb="tab"][aria-selected="true"],
     .stTabs [aria-selected="true"] {
         background-color: transparent !important;
-        color: #3B5570 !important;
-        font-weight: 600;
-        border-bottom: 2px solid #3B5570 !important;
+        color: #1D4ED8 !important;
+        font-weight: 700 !important;
+        border-bottom: 3px solid #1D4ED8 !important;
+    }
+    .stTabs [data-baseweb="tab"][aria-selected="true"] p,
+    .stTabs [aria-selected="true"] p,
+    .stTabs [aria-selected="true"] span,
+    .stTabs [aria-selected="true"] div {
+        color: #1D4ED8 !important;
+        font-weight: 700 !important;
+        background-color: transparent !important;
     }
     .stTabs [data-baseweb="tab-highlight"] {
-        background-color: #3B5570 !important;
+        background-color: #1D4ED8 !important;
+        height: 3px !important;
     }
     .stButton > button, .stDownloadButton > button {
         background-color: #4A6886 !important;
@@ -137,21 +182,23 @@ st.markdown(
         border-radius: 6px;
         border: 1px solid #3B5570;
         font-weight: 600;
+        font-size: 0.92rem !important;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
     .stButton > button:hover, .stDownloadButton > button:hover {
-        background-color: #3B5570 !important;
+        background-color: #1D4ED8 !important;
+        border-color: #1D4ED8 !important;
         color: #FFFFFF !important;
     }
     .inst-box {
         background-color: #FFFFFF !important;
         border: 1px solid #CBD5E1;
-        border-left: 4px solid #4A6886;
+        border-left: 4px solid #1D4ED8;
         padding: 13px 16px;
         border-radius: 6px;
         color: #1E293B !important;
-        font-size: 14px;
-        line-height: 1.45;
+        font-size: 0.94rem;
+        line-height: 1.48;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
         margin-bottom: 14px;
     }
@@ -183,7 +230,7 @@ st.markdown(
     """
     <div class="inst-banner">
         <h1>Infiltración con Tensiómetro de Disco</h1>
-        <p>Instituto Nacional de Tecnología Agropecuaria · Argentina</p>
+        <p>Instituto Nacional de Tecnología Agropecuaria</p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -227,7 +274,7 @@ tab_fund, tab_med, tab_carga, tab_resumen, tab_vel, tab_acum = st.tabs(
 diccionario_datos = {}
 
 with tab_fund:
-    st.header("Fundamentos del Ensayo")
+    st.header("Fundamentos")
     st.markdown(
         """
     ### 1. Introducción
@@ -425,7 +472,7 @@ def clasificar_infiltracion(ib_cm_h):
 
 
 def aplicar_estilo_ejes(ax, xlabel, ylabel, title):
-    font_cfg = {"family": FONT_NAME, "color": "#3B5570", "weight": "bold"}
+    font_cfg = {"family": FONT_NAME, "color": "#2B3A4A", "weight": "bold"}
     ax.set_xlim(left=0)
     ax.set_ylim(bottom=0)
     ax.set_xlabel(xlabel, fontdict=font_cfg)
@@ -616,7 +663,7 @@ if len(diccionario_datos) > 0:
                         whiskerprops=dict(color="#1E293B", linewidth=1.4),
                         capprops=dict(color="#1E293B", linewidth=1.4),
                     )
-                    ax.set_title(label_name, fontdict={"family": FONT_NAME, "color": "#3B5570", "weight": "bold"})
+                    ax.set_title(label_name, fontdict={"family": FONT_NAME, "color": "#2B3A4A", "weight": "bold"})
                     ax.grid(True, linestyle=":", alpha=0.6)
                     ax.set_xticklabels([label_name], fontname=FONT_NAME)
                     for tick in ax.get_yticklabels():
