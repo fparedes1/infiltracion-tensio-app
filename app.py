@@ -10,6 +10,11 @@ import streamlit as st
 
 plt.rcParams["font.family"] = "sans-serif"
 plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica Neue", "DejaVu Sans"]
+plt.rcParams["axes.titlesize"] = 12
+plt.rcParams["axes.labelsize"] = 11
+plt.rcParams["xtick.labelsize"] = 10
+plt.rcParams["ytick.labelsize"] = 10
+plt.rcParams["legend.fontsize"] = 10
 
 # Configuración de la página (sin barra lateral fija)
 st.set_page_config(
@@ -19,7 +24,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Identidad visual alineada con la estética institucional de la imagen de referencia
+# Identidad visual alineada con el encabezado institucional de referencia
 st.markdown(
     """
     <style>
@@ -27,7 +32,7 @@ st.markdown(
         display: none !important;
     }
     html, body, [class*="css"], .stApp, .main {
-        background-color: #EEF3F7 !important;
+        background-color: #EBF1F5 !important;
         color: #1E293B !important;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
@@ -37,13 +42,13 @@ st.markdown(
     }
     .inst-banner {
         position: relative;
-        background-color: #4A6584;
+        background-color: #4A6886;
         color: #FFFFFF;
-        padding: 20px 28px 18px 38px;
+        padding: 20px 28px 18px 42px;
         border-radius: 6px;
         margin-bottom: 18px;
         overflow: hidden;
-        box-shadow: 0 1px 3px rgba(30, 41, 59, 0.12);
+        box-shadow: 0 2px 0 #BAC6D1;
     }
     .inst-banner::before {
         content: "";
@@ -51,25 +56,36 @@ st.markdown(
         left: 0;
         top: 0;
         bottom: 0;
-        width: 18px;
-        background-color: #364D68;
+        width: 24px;
+        background-color: #3B5570;
+    }
+    .inst-banner::after {
+        content: "";
+        position: absolute;
+        left: 28px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background-color: rgba(255, 255, 255, 0.72);
     }
     .inst-banner h1 {
         color: #FFFFFF !important;
-        margin: 0 0 8px 0;
-        font-size: 2rem;
+        margin: 0 0 10px 0;
+        font-size: 2.05rem;
         font-weight: 700;
         letter-spacing: -0.01em;
+        line-height: 1.15;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
     .inst-banner p {
-        color: #DCE6F0 !important;
+        color: #E2EAF2 !important;
         margin: 0;
-        font-size: 0.95rem;
+        font-size: 0.96rem;
+        font-weight: 400;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
     h1, h2, h3 {
-        color: #364D68 !important;
+        color: #3B5570 !important;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
     .stTabs [data-baseweb="tab-list"] {
@@ -91,29 +107,29 @@ st.markdown(
     }
     .stTabs [aria-selected="true"] {
         background-color: transparent !important;
-        color: #364D68 !important;
+        color: #3B5570 !important;
         font-weight: 600;
-        border-bottom: 2px solid #364D68 !important;
+        border-bottom: 2px solid #3B5570 !important;
     }
     .stTabs [data-baseweb="tab-highlight"] {
-        background-color: #364D68 !important;
+        background-color: #3B5570 !important;
     }
     .stButton > button, .stDownloadButton > button {
-        background-color: #4A6584;
+        background-color: #4A6886;
         color: #FFFFFF;
         border-radius: 6px;
-        border: 1px solid #364D68;
+        border: 1px solid #3B5570;
         font-weight: 600;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
     .stButton > button:hover, .stDownloadButton > button:hover {
-        background-color: #364D68;
+        background-color: #3B5570;
         color: #FFFFFF;
     }
     .inst-box {
         background-color: #FFFFFF;
         border: 1px solid #CBD5E1;
-        border-left: 4px solid #4A6584;
+        border-left: 4px solid #4A6886;
         padding: 13px 16px;
         border-radius: 6px;
         color: #1E293B;
@@ -127,14 +143,14 @@ st.markdown(
         left: 0;
         bottom: 0;
         width: 100%;
-        background-color: #364D68;
-        color: #E2E8F0;
+        background-color: #3B5570;
+        color: #E2EAF2;
         text-align: center;
         padding: 8px 12px;
         font-size: 12px;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
         z-index: 1000;
-        border-top: 1px solid #4A6584;
+        border-top: 1px solid #4A6886;
     }
     </style>
     """,
@@ -387,6 +403,22 @@ def clasificar_infiltracion(ib_cm_h):
         return "Prácticamente impermeable (< 0,0038 cm/h)", "🔴", "Suelo prácticamente impermeable. Severas restricciones de drenaje."
 
 
+def aplicar_estilo_ejes(ax, xlabel, ylabel, title):
+    font_cfg = {"family": "Arial", "color": "#3B5570", "weight": "bold"}
+    ax.set_xlim(left=0)
+    ax.set_ylim(bottom=0)
+    ax.set_xlabel(xlabel, fontdict=font_cfg)
+    ax.set_ylabel(ylabel, fontdict=font_cfg)
+    ax.set_title(title, fontdict=font_cfg)
+    ax.grid(True, linestyle=":", alpha=0.6)
+    for tick in ax.get_xticklabels() + ax.get_yticklabels():
+        tick.set_fontname("Arial")
+    leg = ax.get_legend()
+    if leg is not None:
+        for txt in leg.get_texts():
+            txt.set_fontname("Arial")
+
+
 if len(diccionario_datos) > 0:
     try:
         resultados_globales = []
@@ -548,8 +580,8 @@ if len(diccionario_datos) > 0:
 
                 fig_box, axes = plt.subplots(1, 3, figsize=(12, 4))
                 cols_boxplot = [
-                    ("Infiltración básica Ib (cm/h)", "Ib (cm/h)", "#4A6584"),
-                    ("Sorptividad S (cm*h^-0.5)", "S (cm*h^-0.5)", "#364D68"),
+                    ("Infiltración básica Ib (cm/h)", "Ib (cm/h)", "#4A6886"),
+                    ("Sorptividad S (cm*h^-0.5)", "S (cm*h^-0.5)", "#3B5570"),
                     ("Parámetro A de Ecuación de Philip (cm/h)", "A (cm/h)", "#64748B"),
                 ]
 
@@ -563,9 +595,11 @@ if len(diccionario_datos) > 0:
                         whiskerprops=dict(color="#1E293B", linewidth=1.4),
                         capprops=dict(color="#1E293B", linewidth=1.4),
                     )
-                    ax.set_title(label_name, fontweight="bold", color="#364D68")
+                    ax.set_title(label_name, fontdict={"family": "Arial", "color": "#3B5570", "weight": "bold"})
                     ax.grid(True, linestyle=":", alpha=0.6)
-                    ax.set_xticklabels([label_name])
+                    ax.set_xticklabels([label_name], fontname="Arial")
+                    for tick in ax.get_yticklabels():
+                        tick.set_fontname("Arial")
 
                 plt.tight_layout()
                 st.pyplot(fig_box)
@@ -596,7 +630,7 @@ if len(diccionario_datos) > 0:
                         df_h["Tiempo_min"][1:],
                         df_h["Vel_Infiltracion_cm_h"][1:],
                         marker="o",
-                        color="#4A6584",
+                        color="#4A6886",
                         linestyle="",
                         label="Observados",
                     )
@@ -608,13 +642,13 @@ if len(diccionario_datos) > 0:
                         linewidth=1.5,
                         label=f"Ib = {ib_h:.2f} cm/h",
                     )
-                    ax_v.set_xlim(left=0)
-                    ax_v.set_ylim(bottom=0)
-                    ax_v.set_xlabel("Tiempo (min)")
-                    ax_v.set_ylabel("Velocidad (cm/h)")
-                    ax_v.set_title(f"Velocidad - {hoja}")
-                    ax_v.grid(True, linestyle=":", alpha=0.6)
                     ax_v.legend(fontsize=8)
+                    aplicar_estilo_ejes(
+                        ax_v,
+                        "Tiempo (min)",
+                        "Velocidad de infiltración (cm/h)",
+                        f"Velocidad - {hoja}",
+                    )
 
                     buf_v = io.BytesIO()
                     plt.savefig(buf_v, format="png", bbox_inches="tight", dpi=150)
@@ -628,17 +662,17 @@ if len(diccionario_datos) > 0:
                         df_h["Tiempo_min"],
                         df_h["I_acumulada_cm"],
                         marker="s",
-                        color="#364D68",
+                        color="#3B5570",
                         linewidth=2,
                         label="Acumulada",
                     )
-                    ax_a.set_xlim(left=0)
-                    ax_a.set_ylim(bottom=0)
-                    ax_a.set_xlabel("Tiempo (min)")
-                    ax_a.set_ylabel("Lámina Acumulada (cm)")
-                    ax_a.set_title(f"Curva Acumulada - {hoja}")
-                    ax_a.grid(True, linestyle=":", alpha=0.6)
                     ax_a.legend(fontsize=8)
+                    aplicar_estilo_ejes(
+                        ax_a,
+                        "Tiempo (min)",
+                        "Lámina Acumulada (cm)",
+                        f"Curva Acumulada - {hoja}",
+                    )
 
                     buf_a = io.BytesIO()
                     plt.savefig(buf_a, format="png", bbox_inches="tight", dpi=150)
@@ -678,7 +712,7 @@ if len(diccionario_datos) > 0:
                     df_h["Tiempo_min"][1:],
                     df_h["Vel_Infiltracion_cm_h"][1:],
                     marker="o",
-                    color="#4A6584",
+                    color="#4A6886",
                     linestyle="",
                     label="Valores observados ($i_i$)",
                 )
@@ -690,19 +724,13 @@ if len(diccionario_datos) > 0:
                     linewidth=1.5,
                     label=f"Infiltración básica $i_b$ = {ib_h:.2f} cm/h",
                 )
-
-                ax.set_xlim(left=0)
-                ax.set_ylim(bottom=0)
-
-                ax.set_xlabel("Tiempo (minutos)", fontweight="bold", color="#364D68")
-                ax.set_ylabel("Velocidad (cm/h)", fontweight="bold", color="#364D68")
-                ax.set_title(
-                    f"Muestra {hoja} - {datos['clase'].split(' (')[0]} {datos['icono']}",
-                    fontweight="bold",
-                    color="#364D68",
-                )
-                ax.grid(True, linestyle=":", alpha=0.6)
                 ax.legend()
+                aplicar_estilo_ejes(
+                    ax,
+                    "Tiempo (minutos)",
+                    "Velocidad de infiltración (cm/h)",
+                    f"Muestra {hoja} - {datos['clase'].split(' (')[0]} {datos['icono']}",
+                )
                 st.pyplot(fig)
                 st.markdown("---")
 
@@ -719,19 +747,17 @@ if len(diccionario_datos) > 0:
                     df_h["Tiempo_min"],
                     df_h["I_acumulada_cm"],
                     marker="s",
-                    color="#364D68",
+                    color="#3B5570",
                     linewidth=2,
                     label="Infiltración Acumulada ($I$)",
                 )
-
-                ax.set_xlim(left=0)
-                ax.set_ylim(bottom=0)
-
-                ax.set_xlabel("Tiempo (minutos)", fontweight="bold", color="#364D68")
-                ax.set_ylabel("Lámina Acumulada (cm)", fontweight="bold", color="#364D68")
-                ax.set_title(f"Curva Acumulada - Muestra {hoja}", fontweight="bold", color="#364D68")
-                ax.grid(True, linestyle=":", alpha=0.6)
                 ax.legend()
+                aplicar_estilo_ejes(
+                    ax,
+                    "Tiempo (minutos)",
+                    "Lámina Acumulada (cm)",
+                    f"Curva Acumulada - Muestra {hoja}",
+                )
                 st.pyplot(fig)
                 st.markdown("---")
 
