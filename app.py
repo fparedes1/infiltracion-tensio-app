@@ -93,7 +93,7 @@ st.markdown(
     }
     .inst-banner p {
         background-color: transparent !important;
-        color: #E2EAF2 !important;
+        color: #FFFFFF !important;
         margin: 0 !important;
         padding: 0 !important;
         font-size: 0.96rem !important;
@@ -136,7 +136,7 @@ st.markdown(
         line-height: 1.52 !important;
         color: #334155 !important;
     }
-    /* Pestañas: indicador azul fuerte y texto azul al seleccionar */
+    /* Pestañas: azul pizarra institucional de la primera imagen */
     .stTabs [data-baseweb="tab-list"] {
         gap: 20px;
         background-color: transparent !important;
@@ -155,25 +155,25 @@ st.markdown(
         border-bottom: 3px solid transparent !important;
     }
     .stTabs [data-baseweb="tab"]:hover {
-        color: #1D4ED8 !important;
+        color: #3B5570 !important;
     }
     .stTabs [data-baseweb="tab"][aria-selected="true"],
     .stTabs [aria-selected="true"] {
         background-color: transparent !important;
-        color: #1D4ED8 !important;
-        font-weight: 700 !important;
-        border-bottom: 3px solid #1D4ED8 !important;
+        color: #3B5570 !important;
+        font-weight: 600 !important;
+        border-bottom: 3px solid #3B5570 !important;
     }
     .stTabs [data-baseweb="tab"][aria-selected="true"] p,
     .stTabs [aria-selected="true"] p,
     .stTabs [aria-selected="true"] span,
     .stTabs [aria-selected="true"] div {
-        color: #1D4ED8 !important;
-        font-weight: 700 !important;
+        color: #3B5570 !important;
+        font-weight: 600 !important;
         background-color: transparent !important;
     }
     .stTabs [data-baseweb="tab-highlight"] {
-        background-color: #1D4ED8 !important;
+        background-color: #3B5570 !important;
         height: 3px !important;
     }
     .stButton > button, .stDownloadButton > button {
@@ -186,14 +186,14 @@ st.markdown(
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
     .stButton > button:hover, .stDownloadButton > button:hover {
-        background-color: #1D4ED8 !important;
-        border-color: #1D4ED8 !important;
+        background-color: #3B5570 !important;
+        border-color: #3B5570 !important;
         color: #FFFFFF !important;
     }
     .inst-box {
         background-color: #FFFFFF !important;
         border: 1px solid #CBD5E1;
-        border-left: 4px solid #1D4ED8;
+        border-left: 4px solid #3B5570;
         padding: 13px 16px;
         border-radius: 6px;
         color: #1E293B !important;
@@ -212,7 +212,7 @@ st.markdown(
         bottom: 0;
         width: 100%;
         background-color: #3B5570 !important;
-        color: #E2EAF2 !important;
+        color: #FFFFFF !important;
         text-align: center;
         padding: 8px 12px;
         font-size: 12px;
