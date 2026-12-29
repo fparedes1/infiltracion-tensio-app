@@ -10,7 +10,7 @@ from docx.shared import Inches
 
 # Configuración de la página con perfil de suelo (🌍) y azul Francia oscuro
 st.set_page_config(
-    page_title="Infiltración - Tensiómetro de Disco",
+    page_title="Infiltración con Tensiómetro de Disco",
     page_icon="🌍",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -21,13 +21,14 @@ st.markdown("""
     <style>
     .main {
         background-color: #F8FAFC;
+        padding-bottom: 56px;
     }
     .stApp {
         background-color: #F8FAFC;
     }
     h1, h2, h3 {
         color: #1E3A8A !important;
-        font-family: 'Helvetica Neue', sans-serif;
+        font-family: 'Helvetica Neue', Arial, sans-serif;
     }
     .sidebar .stSidebar {
         background-color: #0F172A;
@@ -53,7 +54,7 @@ st.markdown("""
         text-align: center;
         padding: 8px;
         font-size: 12px;
-        font-family: sans-serif;
+        font-family: 'Helvetica Neue', Arial, sans-serif;
         z-index: 1000;
         border-top: 1px solid #1E3A8A;
     }
@@ -61,7 +62,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Título y subtítulo
-st.title("Medición y Análisis de Infiltración a Campo con Tensiómetro de Disco")
+st.title("Infiltración con Tensiómetro de Disco")
 st.subheader("Aplicación de la Ecuación de Philip")
 
 # Barra lateral para configuración y modo de entrada
@@ -97,7 +98,7 @@ with st.sidebar:
         st.markdown("""
             <div style="background-color: #1E3A8A; padding: 10px; border-radius: 6px; color: #E2E8F0; font-size: 13px; margin-top: 10px;">
                 📋 <b>Instrucciones:</b><br>
-                Cada hoja del archivo Excel debe contener las lecturas de campo en dos columnas (Columna 1: Tiempo en minutos, Columna 2: Lámina en cm).
+                Cada hoja del archivo Excel debe contener las lecturas de campo en dos columnas (Columna 1: Tiempo en minutos, Columna 2: Lámina en cm). Las descargas CSV y el reporte Word (.docx) se generan en la pestaña Planillas resumen.
             </div>
         """, unsafe_allow_html=True)
         
@@ -117,7 +118,7 @@ with st.sidebar:
         st.markdown("""
             <div style="background-color: #1E3A8A; padding: 10px; border-radius: 6px; color: #E2E8F0; font-size: 13px; margin-top: 10px;">
                 ✍️ <b>Carga en Campo:</b><br>
-                Ingrese directamente las lecturas de tiempo y lámina leída. Puede agregar o quitar filas según necesite.
+                Ingrese directamente las lecturas de tiempo y lámina leída. Puede agregar o quitar filas según necesite. Las descargas CSV y el reporte Word (.docx) se generan en la pestaña Planillas resumen.
             </div>
         """, unsafe_allow_html=True)
         
@@ -416,6 +417,67 @@ if len(diccionario_datos) > 0:
                 mime="text/csv",
             )
 
+            st.markdown("---")
+            st.subheader("📄 Exportar Reporte de Gráficos")
+            if st.button("📥 Generar y Descargar todos los gráficos en Word (.docx)"):
+                doc = Document()
+                doc.add_heading('Reporte de Gráficos de Infiltración', 0)
+                doc.add_paragraph('Resultados de ensayos con Tensiómetro de Disco.')
+                
+                for hoja, datos in procesados_datos.items():
+                    doc.add_heading(f'Muestra: {hoja}', level=1)
+                    
+                    fig_v, ax_v = plt.subplots(figsize=(6, 3.5))
+                    df_h = datos['df']
+                    ib_h = datos['ib']
+                    ax_v.plot(df_h['Tiempo_min'][1:], df_h['Vel_Infiltracion_cm_h'][1:], marker='o', color='#2563EB', linestyle='', label='Observados')
+                    ax_v.plot(datos['t_fit'], datos['v_fit'], color='#0F172A', linestyle='-', linewidth=2)
+                    ax_v.axhline(y=ib_h, color='#DC2626', linestyle='--', linewidth=1.5, label=f'Ib = {ib_h:.2f} cm/h')
+                    ax_v.set_xlim(left=0)
+                    ax_v.set_ylim(bottom=0)
+                    ax_v.set_xlabel('Tiempo (min)')
+                    ax_v.set_ylabel('Velocidad (cm/h)')
+                    ax_v.set_title(f'Velocidad - {hoja}')
+                    ax_v.grid(True, linestyle=':', alpha=0.6)
+                    ax_v.legend(fontsize=8)
+                    
+                    buf_v = io.BytesIO()
+                    plt.savefig(buf_v, format='png', bbox_inches='tight', dpi=150)
+                    buf_v.seek(0)
+                    doc.add_paragraph(f'Tasa de Infiltración - Muestra {hoja}')
+                    doc.add_picture(buf_v, width=Inches(5.5))
+                    plt.close(fig_v)
+                    
+                    fig_a, ax_a = plt.subplots(figsize=(6, 3.5))
+                    ax_a.plot(df_h['Tiempo_min'], df_h['I_acumulada_cm'], marker='s', color='#1E3A8A', linewidth=2, label='Acumulada')
+                    ax_a.set_xlim(left=0)
+                    ax_a.set_ylim(bottom=0)
+                    ax_a.set_xlabel('Tiempo (min)')
+                    ax_a.set_ylabel('Lámina Acumulada (cm)')
+                    ax_a.set_title(f'Curva Acumulada - {hoja}')
+                    ax_a.grid(True, linestyle=':', alpha=0.6)
+                    ax_a.legend(fontsize=8)
+                    
+                    buf_a = io.BytesIO()
+                    plt.savefig(buf_a, format='png', bbox_inches='tight', dpi=150)
+                    buf_a.seek(0)
+                    doc.add_paragraph(f'Lámina Acumulada - Muestra {hoja}')
+                    doc.add_picture(buf_a, width=Inches(5.5))
+                    plt.close(fig_a)
+                    
+                    doc.add_page_break()
+                
+                word_io = io.BytesIO()
+                doc.save(word_io)
+                word_io.seek(0)
+                
+                st.download_button(
+                    label="📥 Click aquí para descargar el archivo Word (.docx)",
+                    data=word_io,
+                    file_name="reporte_graficos_infiltracion.docx",
+                    mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                )
+
         with tab_vel:
             st.header("Gráficos de Velocidad de Infiltración")
             st.markdown("Evolución de la velocidad instantánea (valores observados), curva de ajuste y línea de Infiltración Básica ($i_b$):")
@@ -465,73 +527,9 @@ if len(diccionario_datos) > 0:
                 st.pyplot(fig)
                 st.markdown("---")
 
-        # Botón para descargar todos los gráficos en un solo archivo Word (.docx)
-        st.markdown("---")
-        st.header("📄 Exportar Reporte de Gráficos")
-        if st.button("📥 Generar y Descargar todos los gráficos en Word (.docx)"):
-            doc = Document()
-            doc.add_heading('Reporte de Gráficos de Infiltración', 0)
-            doc.add_paragraph('Resultados de ensayos con Tensiómetro de Disco.')
-            
-            for hoja, datos in procesados_datos.items():
-                doc.add_heading(f'Muestra: {hoja}', level=1)
-                
-                # Gráfico velocidad
-                fig_v, ax_v = plt.subplots(figsize=(6, 3.5))
-                df_h = datos['df']
-                ib_h = datos['ib']
-                ax_v.plot(df_h['Tiempo_min'][1:], df_h['Vel_Infiltracion_cm_h'][1:], marker='o', color='#2563EB', linestyle='', label='Observados')
-                ax_v.plot(datos['t_fit'], datos['v_fit'], color='#0F172A', linestyle='-', linewidth=2)
-                ax_v.axhline(y=ib_h, color='#DC2626', linestyle='--', linewidth=1.5, label=f'Ib = {ib_h:.2f} cm/h')
-                ax_v.set_xlim(left=0)
-                ax_v.set_ylim(bottom=0)
-                ax_v.set_xlabel('Tiempo (min)')
-                ax_v.set_ylabel('Velocidad (cm/h)')
-                ax_v.set_title(f'Velocidad - {hoja}')
-                ax_v.grid(True, linestyle=':', alpha=0.6)
-                ax_v.legend(fontsize=8)
-                
-                buf_v = io.BytesIO()
-                plt.savefig(buf_v, format='png', bbox_inches='tight', dpi=150)
-                buf_v.seek(0)
-                doc.add_paragraph(f'Tasa de Infiltración - Muestra {hoja}')
-                doc.add_picture(buf_v, width=Inches(5.5))
-                plt.close(fig_v)
-                
-                # Gráfico acumulado
-                fig_a, ax_a = plt.subplots(figsize=(6, 3.5))
-                ax_a.plot(df_h['Tiempo_min'], df_h['I_acumulada_cm'], marker='s', color='#1E3A8A', linewidth=2, label='Acumulada')
-                ax_a.set_xlim(left=0)
-                ax_a.set_ylim(bottom=0)
-                ax_a.set_xlabel('Tiempo (min)')
-                ax_a.set_ylabel('Lámina Acumulada (cm)')
-                ax_a.set_title(f'Curva Acumulada - {hoja}')
-                ax_a.grid(True, linestyle=':', alpha=0.6)
-                ax_a.legend(fontsize=8)
-                
-                buf_a = io.BytesIO()
-                plt.savefig(buf_a, format='png', bbox_inches='tight', dpi=150)
-                buf_a.seek(0)
-                doc.add_paragraph(f'Lámina Acumulada - Muestra {hoja}')
-                doc.add_picture(buf_a, width=Inches(5.5))
-                plt.close(fig_a)
-                
-                doc.add_page_break()
-            
-            word_io = io.BytesIO()
-            doc.save(word_io)
-            word_io.seek(0)
-            
-            st.download_button(
-                label="📥 Click aquí para descargar el archivo Word (.docx)",
-                data=word_io,
-                file_name="reporte_graficos_infiltracion.docx",
-                mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            )
-
     except Exception as e:
         with tab_resumen:
             st.error(f"❌ Ocurrió un error al procesar los datos: {e}")
 else:
     with tab_resumen:
-        st.info("👈 Por favor, seleccione el método de ingreso y cargue el archivo Excel o complete la tabla manual en la barra lateral para comenzar.")
+        st.info("👈 Seleccione el método de ingreso, cargue el archivo Excel o complete la tabla manual en la barra lateral; desde esta pestaña también podrá exportar los CSV y el Word (.docx).")
