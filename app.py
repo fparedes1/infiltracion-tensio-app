@@ -8,13 +8,19 @@ from scipy.optimize import curve_fit
 from scipy.stats import linregress
 import streamlit as st
 
+FONT_NAME = "Arial"
+
 plt.rcParams["font.family"] = "sans-serif"
-plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica Neue", "DejaVu Sans"]
+plt.rcParams["font.sans-serif"] = [FONT_NAME, "Helvetica Neue", "DejaVu Sans"]
 plt.rcParams["axes.titlesize"] = 12
 plt.rcParams["axes.labelsize"] = 11
 plt.rcParams["xtick.labelsize"] = 10
 plt.rcParams["ytick.labelsize"] = 10
 plt.rcParams["legend.fontsize"] = 10
+plt.rcParams["mathtext.fontset"] = "custom"
+plt.rcParams["mathtext.rm"] = FONT_NAME
+plt.rcParams["mathtext.it"] = f"{FONT_NAME}:italic"
+plt.rcParams["mathtext.bf"] = f"{FONT_NAME}:bold"
 
 # Configuración de la página (sin barra lateral fija)
 st.set_page_config(
@@ -31,10 +37,13 @@ st.markdown(
     [data-testid="stSidebar"], [data-testid="collapsedControl"] {
         display: none !important;
     }
-    html, body, [class*="css"], .stApp, .main {
-        background-color: #EBF1F5 !important;
-        color: #1E293B !important;
+    html, body, [class*="css"], .stApp, .main, .stMarkdown, .stText, p, li, label, span, div, input, textarea, select, button, table, th, td, [data-testid="stDataFrame"], [data-testid="stTable"], [data-testid="stMetricValue"], [data-testid="stMetricLabel"] {
+        background-color: #EBF1F5;
+        color: #1E293B;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
+    }
+    .stApp, .main {
+        background-color: #EBF1F5 !important;
     }
     .block-container {
         padding-top: 1.25rem;
@@ -44,7 +53,7 @@ st.markdown(
         position: relative;
         background-color: #4A6886;
         color: #FFFFFF;
-        padding: 20px 28px 18px 42px;
+        padding: 22px 30px 20px 44px;
         border-radius: 6px;
         margin-bottom: 18px;
         overflow: hidden;
@@ -69,22 +78,25 @@ st.markdown(
         background-color: rgba(255, 255, 255, 0.72);
     }
     .inst-banner h1 {
+        background-color: transparent !important;
         color: #FFFFFF !important;
         margin: 0 0 10px 0;
-        font-size: 2.05rem;
+        font-size: 2.55rem;
         font-weight: 700;
         letter-spacing: -0.01em;
-        line-height: 1.15;
+        line-height: 1.12;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
     .inst-banner p {
+        background-color: transparent !important;
         color: #E2EAF2 !important;
         margin: 0;
-        font-size: 0.96rem;
+        font-size: 0.98rem;
         font-weight: 400;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
     h1, h2, h3 {
+        background-color: transparent !important;
         color: #3B5570 !important;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
@@ -115,36 +127,40 @@ st.markdown(
         background-color: #3B5570 !important;
     }
     .stButton > button, .stDownloadButton > button {
-        background-color: #4A6886;
-        color: #FFFFFF;
+        background-color: #4A6886 !important;
+        color: #FFFFFF !important;
         border-radius: 6px;
         border: 1px solid #3B5570;
         font-weight: 600;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
     .stButton > button:hover, .stDownloadButton > button:hover {
-        background-color: #3B5570;
-        color: #FFFFFF;
+        background-color: #3B5570 !important;
+        color: #FFFFFF !important;
     }
     .inst-box {
-        background-color: #FFFFFF;
+        background-color: #FFFFFF !important;
         border: 1px solid #CBD5E1;
         border-left: 4px solid #4A6886;
         padding: 13px 16px;
         border-radius: 6px;
-        color: #1E293B;
+        color: #1E293B !important;
         font-size: 14px;
         line-height: 1.45;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
         margin-bottom: 14px;
+    }
+    .inst-box b {
+        background-color: transparent !important;
+        color: #1E293B !important;
     }
     .footer {
         position: fixed;
         left: 0;
         bottom: 0;
         width: 100%;
-        background-color: #3B5570;
-        color: #E2EAF2;
+        background-color: #3B5570 !important;
+        color: #E2EAF2 !important;
         text-align: center;
         padding: 8px 12px;
         font-size: 12px;
@@ -404,7 +420,7 @@ def clasificar_infiltracion(ib_cm_h):
 
 
 def aplicar_estilo_ejes(ax, xlabel, ylabel, title):
-    font_cfg = {"family": "Arial", "color": "#3B5570", "weight": "bold"}
+    font_cfg = {"family": FONT_NAME, "color": "#3B5570", "weight": "bold"}
     ax.set_xlim(left=0)
     ax.set_ylim(bottom=0)
     ax.set_xlabel(xlabel, fontdict=font_cfg)
@@ -412,11 +428,11 @@ def aplicar_estilo_ejes(ax, xlabel, ylabel, title):
     ax.set_title(title, fontdict=font_cfg)
     ax.grid(True, linestyle=":", alpha=0.6)
     for tick in ax.get_xticklabels() + ax.get_yticklabels():
-        tick.set_fontname("Arial")
+        tick.set_family(FONT_NAME)
     leg = ax.get_legend()
     if leg is not None:
         for txt in leg.get_texts():
-            txt.set_fontname("Arial")
+            txt.set_family(FONT_NAME)
 
 
 if len(diccionario_datos) > 0:
@@ -595,11 +611,11 @@ if len(diccionario_datos) > 0:
                         whiskerprops=dict(color="#1E293B", linewidth=1.4),
                         capprops=dict(color="#1E293B", linewidth=1.4),
                     )
-                    ax.set_title(label_name, fontdict={"family": "Arial", "color": "#3B5570", "weight": "bold"})
+                    ax.set_title(label_name, fontdict={"family": FONT_NAME, "color": "#3B5570", "weight": "bold"})
                     ax.grid(True, linestyle=":", alpha=0.6)
-                    ax.set_xticklabels([label_name], fontname="Arial")
+                    ax.set_xticklabels([label_name], fontname=FONT_NAME)
                     for tick in ax.get_yticklabels():
-                        tick.set_fontname("Arial")
+                        tick.set_family(FONT_NAME)
 
                 plt.tight_layout()
                 st.pyplot(fig_box)
@@ -617,6 +633,9 @@ if len(diccionario_datos) > 0:
             st.subheader("Exportar Reporte de Gráficos")
             if st.button("Generar y Descargar todos los gráficos en Word (.docx)"):
                 doc = Document()
+                for style_name in ("Normal", "Heading 1", "Title"):
+                    if style_name in doc.styles:
+                        doc.styles[style_name].font.name = FONT_NAME
                 doc.add_heading("Reporte de Gráficos de Infiltración", 0)
                 doc.add_paragraph("Resultados de ensayos con Tensiómetro de Disco.")
 
