@@ -91,9 +91,11 @@ st.markdown(
         line-height: 1.12 !important;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
-    .inst-banner p {
+    .inst-banner p,
+    .inst-banner .inst-sub {
         background-color: transparent !important;
         color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
         margin: 0 !important;
         padding: 0 !important;
         font-size: 0.96rem !important;
@@ -230,7 +232,7 @@ st.markdown(
     """
     <div class="inst-banner">
         <h1>Infiltración con Tensiómetro de Disco</h1>
-        <p>Instituto Nacional de Tecnología Agropecuaria</p>
+        <p class="inst-sub" style="color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;">Instituto Nacional de Tecnología Agropecuaria</p>
     </div>
     """,
     unsafe_allow_html=True,
