@@ -38,12 +38,11 @@ st.markdown(
         display: none !important;
     }
     html, body, [class*="css"], .stApp, .main, .stMarkdown, .stText, p, li, label, span, div, input, textarea, select, button, table, th, td, [data-testid="stDataFrame"], [data-testid="stTable"], [data-testid="stMetricValue"], [data-testid="stMetricLabel"] {
-        background-color: #EBF1F5;
-        color: #1E293B;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
     .stApp, .main {
         background-color: #EBF1F5 !important;
+        color: #1E293B !important;
     }
     .block-container {
         padding-top: 1.25rem;
@@ -51,8 +50,8 @@ st.markdown(
     }
     .inst-banner {
         position: relative;
-        background-color: #4A6886;
-        color: #FFFFFF;
+        background-color: #4A6886 !important;
+        color: #FFFFFF !important;
         padding: 22px 30px 20px 44px;
         border-radius: 6px;
         margin-bottom: 18px;
@@ -77,22 +76,28 @@ st.markdown(
         width: 2px;
         background-color: rgba(255, 255, 255, 0.72);
     }
+    .inst-banner * {
+        background-color: transparent !important;
+        background: transparent !important;
+    }
     .inst-banner h1 {
         background-color: transparent !important;
         color: #FFFFFF !important;
-        margin: 0 0 10px 0;
-        font-size: 2.55rem;
-        font-weight: 700;
+        margin: 0 0 10px 0 !important;
+        padding: 0 !important;
+        font-size: 2.55rem !important;
+        font-weight: 700 !important;
         letter-spacing: -0.01em;
-        line-height: 1.12;
+        line-height: 1.12 !important;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
     .inst-banner p {
         background-color: transparent !important;
         color: #E2EAF2 !important;
-        margin: 0;
-        font-size: 0.98rem;
-        font-weight: 400;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 0.98rem !important;
+        font-weight: 400 !important;
         font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
     h1, h2, h3 {
