@@ -19,7 +19,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Identidad visual: banda azul celeste, fondo celeste claro, tipografía Arial y zócalo institucional
+# Identidad visual alineada con la estética institucional de la imagen de referencia
 st.markdown(
     """
     <style>
@@ -27,104 +27,126 @@ st.markdown(
         display: none !important;
     }
     html, body, [class*="css"], .stApp, .main {
-        background-color: #E0F2FE !important;
-        color: #0F172A !important;
-        font-family: Arial, 'Helvetica Neue', sans-serif !important;
+        background-color: #EEF3F7 !important;
+        color: #1E293B !important;
+        font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
     .block-container {
         padding-top: 1.25rem;
         padding-bottom: 68px;
     }
-    .celeste-banner {
-        background: linear-gradient(90deg, #0284C7 0%, #0EA5E9 55%, #38BDF8 100%);
+    .inst-banner {
+        position: relative;
+        background-color: #4A6584;
         color: #FFFFFF;
-        padding: 18px 24px;
-        border-radius: 10px;
-        border-left: 6px solid #0F172A;
-        margin-bottom: 16px;
-        box-shadow: 0 2px 8px rgba(2, 132, 199, 0.18);
+        padding: 20px 28px 18px 38px;
+        border-radius: 6px;
+        margin-bottom: 18px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(30, 41, 59, 0.12);
     }
-    .celeste-banner h1 {
+    .inst-banner::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 18px;
+        background-color: #364D68;
+    }
+    .inst-banner h1 {
         color: #FFFFFF !important;
-        margin: 0 0 4px 0;
-        font-size: 1.85rem;
+        margin: 0 0 8px 0;
+        font-size: 2rem;
         font-weight: 700;
-        font-family: Arial, 'Helvetica Neue', sans-serif !important;
+        letter-spacing: -0.01em;
+        font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
-    .celeste-banner p {
-        color: #F0F9FF !important;
+    .inst-banner p {
+        color: #DCE6F0 !important;
         margin: 0;
-        font-size: 1rem;
-        font-family: Arial, 'Helvetica Neue', sans-serif !important;
+        font-size: 0.95rem;
+        font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
     h1, h2, h3 {
-        color: #0369A1 !important;
-        font-family: Arial, 'Helvetica Neue', sans-serif !important;
+        color: #364D68 !important;
+        font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
     .stTabs [data-baseweb="tab-list"] {
-        gap: 6px;
-        background-color: #BAE6FD;
-        padding: 6px;
-        border-radius: 8px;
+        gap: 22px;
+        background-color: transparent !important;
+        border-bottom: 1px solid #CBD5E1;
+        padding: 0 0 2px 0;
+        margin-bottom: 14px;
     }
     .stTabs [data-baseweb="tab"] {
-        background-color: #F0F9FF;
-        color: #0F172A;
-        border-radius: 6px;
-        font-family: Arial, 'Helvetica Neue', sans-serif !important;
-        font-weight: 600;
+        background-color: transparent !important;
+        color: #475569 !important;
+        border-radius: 0 !important;
+        padding: 8px 2px !important;
+        font-family: Arial, "Helvetica Neue", sans-serif !important;
+        font-weight: 500;
+        font-size: 0.98rem;
+        border-bottom: 2px solid transparent !important;
     }
     .stTabs [aria-selected="true"] {
-        background-color: #0284C7 !important;
-        color: #FFFFFF !important;
+        background-color: transparent !important;
+        color: #364D68 !important;
+        font-weight: 600;
+        border-bottom: 2px solid #364D68 !important;
+    }
+    .stTabs [data-baseweb="tab-highlight"] {
+        background-color: #364D68 !important;
     }
     .stButton > button, .stDownloadButton > button {
-        background-color: #0284C7;
+        background-color: #4A6584;
         color: #FFFFFF;
         border-radius: 6px;
-        border: none;
-        font-weight: 700;
-        font-family: Arial, 'Helvetica Neue', sans-serif !important;
+        border: 1px solid #364D68;
+        font-weight: 600;
+        font-family: Arial, "Helvetica Neue", sans-serif !important;
     }
     .stButton > button:hover, .stDownloadButton > button:hover {
-        background-color: #0369A1;
+        background-color: #364D68;
         color: #FFFFFF;
     }
-    .celeste-box {
-        background-color: #F0F9FF;
-        border: 1px solid #7DD3FC;
-        border-left: 5px solid #0284C7;
-        padding: 12px 16px;
-        border-radius: 8px;
-        color: #0F172A;
+    .inst-box {
+        background-color: #FFFFFF;
+        border: 1px solid #CBD5E1;
+        border-left: 4px solid #4A6584;
+        padding: 13px 16px;
+        border-radius: 6px;
+        color: #1E293B;
         font-size: 14px;
-        font-family: Arial, 'Helvetica Neue', sans-serif !important;
+        line-height: 1.45;
+        font-family: Arial, "Helvetica Neue", sans-serif !important;
+        margin-bottom: 14px;
     }
     .footer {
         position: fixed;
         left: 0;
         bottom: 0;
         width: 100%;
-        background-color: #0F172A;
-        color: #BAE6FD;
+        background-color: #364D68;
+        color: #E2E8F0;
         text-align: center;
         padding: 8px 12px;
         font-size: 12px;
-        font-family: Arial, 'Helvetica Neue', sans-serif !important;
+        font-family: Arial, "Helvetica Neue", sans-serif !important;
         z-index: 1000;
-        border-top: 2px solid #0284C7;
+        border-top: 1px solid #4A6584;
     }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
-# Banda superior azul celeste
+# Banda superior institucional
 st.markdown(
     """
-    <div class="celeste-banner">
+    <div class="inst-banner">
         <h1>Infiltración con Tensiómetro de Disco</h1>
-        <p>Aplicación de la Ecuación de Philip</p>
+        <p>Instituto Nacional de Tecnología Agropecuaria · Argentina</p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -153,100 +175,19 @@ if "datos_manuales" not in st.session_state:
         }
     )
 
-# Pestañas principales de navegación
-tab_carga, tab_fund, tab_med, tab_resumen, tab_vel, tab_acum = st.tabs(
+# Pestañas principales de navegación en el orden solicitado
+tab_fund, tab_med, tab_carga, tab_resumen, tab_vel, tab_acum = st.tabs(
     [
-        "📥 Carga de datos",
-        "📖 Fundamentos",
-        "🛠️ Medición a campo",
-        "📊 Planillas resumen",
-        "📈 Velocidad de infiltración",
-        "📉 Lámina acumulada",
+        "Fundamentos",
+        "Medición a campo",
+        "Carga de datos",
+        "Planillas resumen",
+        "Velocidad de infiltración",
+        "Lámina acumulada",
     ]
 )
 
 diccionario_datos = {}
-
-with tab_carga:
-    st.header("Configuración del ensayo y carga de datos")
-
-    col_cfg, col_modo = st.columns([1, 2])
-    with col_cfg:
-        constante_tensio = st.number_input(
-            "Constante del Tensiómetro (Factor)",
-            min_value=0.010,
-            max_value=1.000,
-            value=float(st.session_state.constante_tensio),
-            step=0.001,
-            format="%.3f",
-            help="Relación entre el área del tubo reservorio y la base del anillo (ej: 0.186)",
-        )
-        st.session_state.constante_tensio = constante_tensio
-
-    with col_modo:
-        modo_ingreso = st.radio(
-            "Método de ingreso de datos",
-            ["Planilla Excel (.xlsx)", "Carga Manual en Campo"],
-            horizontal=True,
-        )
-
-    st.markdown("---")
-
-    if modo_ingreso == "Planilla Excel (.xlsx)":
-        archivo_subido = st.file_uploader(
-            "Cargar Planilla Excel (.xlsx)",
-            type=["xlsx", "xls"],
-            help="Cada hoja debe representar una determinación a campo con dos columnas: Tiempo (min) y Lámina (cm)",
-        )
-        st.markdown(
-            """
-            <div class="celeste-box">
-                📋 <b>Instrucciones:</b><br>
-                Cada hoja del archivo Excel debe contener las lecturas de campo en dos columnas (Columna 1: Tiempo en minutos, Columna 2: Lámina en cm). Las descargas CSV y el reporte Word (.docx) se generan en la pestaña Planillas resumen.
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-        if archivo_subido is not None:
-            try:
-                xls = pd.ExcelFile(archivo_subido)
-                for hoja in xls.sheet_names:
-                    df_raw = pd.read_excel(archivo_subido, sheet_name=hoja)
-                    if df_raw.shape[1] >= 2:
-                        df = df_raw.iloc[:, :2].copy()
-                        df.columns = ["Tiempo_min", "Lamina_cm"]
-                        diccionario_datos[hoja] = df
-                st.success(f"Se cargaron {len(diccionario_datos)} hoja(s) desde el archivo Excel.")
-            except Exception as e:
-                st.error(f"Error al leer el archivo: {e}")
-    else:
-        st.markdown(
-            """
-            <div class="celeste-box">
-                📋 <b>Instrucciones:</b><br>
-                Ingrese directamente las lecturas de campo en dos columnas (Columna 1: Tiempo en minutos, Columna 2: Lámina en cm). Puede agregar o quitar filas. Las descargas CSV y el reporte Word (.docx) se generan en la pestaña Planillas resumen.
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        nombre_muestra = st.text_input(
-            "Identificación de la muestra",
-            value=st.session_state.nombre_muestra,
-        )
-        st.session_state.nombre_muestra = nombre_muestra
-
-        df_manual = st.data_editor(
-            st.session_state.datos_manuales,
-            num_rows="dynamic",
-            use_container_width=True,
-            key="editor_campo",
-        )
-        st.session_state.datos_manuales = df_manual
-        if not df_manual.empty:
-            diccionario_datos[nombre_muestra] = df_manual
-
-constante_tensio = st.session_state.constante_tensio
 
 with tab_fund:
     st.header("Fundamentos del Ensayo")
@@ -350,6 +291,80 @@ with tab_med:
     7. **Inicio del ensayo**: Abrir la llave de paso entre el reservorio y el disco de contacto exactamente en el tiempo $T=0$. Registre los descensos de la lámina de agua en el tubo graduado a los tiempos preestablecidos (por ejemplo, a los 0,5, 1, 2, 3, 4, 5, 10, 15... hasta los 70 minutos o hasta alcanzar la estabilización completa del flujo).
     """
     )
+
+with tab_carga:
+    st.header("Carga de datos")
+
+    # 1. Instrucciones al inicio
+    st.markdown(
+        """
+        <div class="inst-box">
+            📋 <b>Instrucciones:</b><br>
+            Elija entre dos opciones de ingreso: <b>Carga Manual en Campo</b> (para registrar directamente en la tabla las lecturas de tiempo y lámina) o <b>Planilla Excel (.xlsx)</b> (donde cada hoja debe contener dos columnas: Columna 1: Tiempo en minutos, Columna 2: Lámina en cm). Las descargas CSV y el reporte Word (.docx) se generan en la pestaña Planillas resumen.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    # 2. Método de ingreso de datos y las dos opciones debajo
+    st.subheader("Método de ingreso de datos")
+    modo_ingreso = st.radio(
+        "Seleccione una opción",
+        ["Carga Manual en Campo", "Planilla Excel (.xlsx)"],
+        label_visibility="collapsed",
+    )
+
+    # 3. Separador horizontal y Constante del Tensiómetro (Factor)
+    st.markdown("---")
+    constante_tensio = st.number_input(
+        "Constante del Tensiómetro (Factor)",
+        min_value=0.010,
+        max_value=1.000,
+        value=float(st.session_state.constante_tensio),
+        step=0.001,
+        format="%.3f",
+        help="Relación entre el área del tubo reservorio y la base del anillo (ej: 0.186)",
+    )
+    st.session_state.constante_tensio = constante_tensio
+
+    st.markdown("---")
+
+    if modo_ingreso == "Planilla Excel (.xlsx)":
+        archivo_subido = st.file_uploader(
+            "Cargar Planilla Excel (.xlsx)",
+            type=["xlsx", "xls"],
+            help="Cada hoja debe representar una determinación a campo con dos columnas: Tiempo (min) y Lámina (cm)",
+        )
+        if archivo_subido is not None:
+            try:
+                xls = pd.ExcelFile(archivo_subido)
+                for hoja in xls.sheet_names:
+                    df_raw = pd.read_excel(archivo_subido, sheet_name=hoja)
+                    if df_raw.shape[1] >= 2:
+                        df = df_raw.iloc[:, :2].copy()
+                        df.columns = ["Tiempo_min", "Lamina_cm"]
+                        diccionario_datos[hoja] = df
+                st.success(f"Se cargaron {len(diccionario_datos)} hoja(s) desde el archivo Excel.")
+            except Exception as e:
+                st.error(f"Error al leer el archivo: {e}")
+    else:
+        nombre_muestra = st.text_input(
+            "Identificación de la muestra",
+            value=st.session_state.nombre_muestra,
+        )
+        st.session_state.nombre_muestra = nombre_muestra
+
+        df_manual = st.data_editor(
+            st.session_state.datos_manuales,
+            num_rows="dynamic",
+            use_container_width=True,
+            key="editor_campo",
+        )
+        st.session_state.datos_manuales = df_manual
+        if not df_manual.empty:
+            diccionario_datos[nombre_muestra] = df_manual
+
+constante_tensio = st.session_state.constante_tensio
 
 
 def clasificar_infiltracion(ib_cm_h):
@@ -472,14 +487,14 @@ if len(diccionario_datos) > 0:
 
             csv_muestra = df_resumen_global.to_csv(index=False).encode("utf-8")
             st.download_button(
-                label="📥 Descargar Planilla Resumen por Muestra",
+                label="Descargar Planilla Resumen por Muestra",
                 data=csv_muestra,
                 file_name="planilla_resumen_muestras.csv",
                 mime="text/csv",
             )
 
             st.markdown("---")
-            st.subheader("🚦 Interpretación por muestra")
+            st.subheader("Interpretación por muestra")
             for hoja, datos in procesados_datos.items():
                 st.markdown(
                     f"""
@@ -533,9 +548,9 @@ if len(diccionario_datos) > 0:
 
                 fig_box, axes = plt.subplots(1, 3, figsize=(12, 4))
                 cols_boxplot = [
-                    ("Infiltración básica Ib (cm/h)", "Ib (cm/h)", "#0284C7"),
-                    ("Sorptividad S (cm*h^-0.5)", "S (cm*h^-0.5)", "#0369A1"),
-                    ("Parámetro A de Ecuación de Philip (cm/h)", "A (cm/h)", "#0F172A"),
+                    ("Infiltración básica Ib (cm/h)", "Ib (cm/h)", "#4A6584"),
+                    ("Sorptividad S (cm*h^-0.5)", "S (cm*h^-0.5)", "#364D68"),
+                    ("Parámetro A de Ecuación de Philip (cm/h)", "A (cm/h)", "#64748B"),
                 ]
 
                 for idx, (col_name, label_name, color_box) in enumerate(cols_boxplot):
@@ -543,12 +558,12 @@ if len(diccionario_datos) > 0:
                     ax.boxplot(
                         df_num_stats[col_name],
                         patch_artist=True,
-                        boxprops=dict(facecolor=color_box, color="#0F172A", linewidth=1.5),
+                        boxprops=dict(facecolor=color_box, color="#1E293B", linewidth=1.4),
                         medianprops=dict(color="white", linewidth=2),
-                        whiskerprops=dict(color="#0F172A", linewidth=1.5),
-                        capprops=dict(color="#0F172A", linewidth=1.5),
+                        whiskerprops=dict(color="#1E293B", linewidth=1.4),
+                        capprops=dict(color="#1E293B", linewidth=1.4),
                     )
-                    ax.set_title(label_name, fontweight="bold", color="#0369A1")
+                    ax.set_title(label_name, fontweight="bold", color="#364D68")
                     ax.grid(True, linestyle=":", alpha=0.6)
                     ax.set_xticklabels([label_name])
 
@@ -558,15 +573,15 @@ if len(diccionario_datos) > 0:
                 st.markdown("---")
                 csv_promedios = df_estadistica.to_csv(index=False).encode("utf-8")
                 st.download_button(
-                    label="📥 Descargar Valores Promedio y Estadísticas",
+                    label="Descargar Valores Promedio y Estadísticas",
                     data=csv_promedios,
                     file_name="valores_promedio_variabilidad.csv",
                     mime="text/csv",
                 )
 
             st.markdown("---")
-            st.subheader("📄 Exportar Reporte de Gráficos")
-            if st.button("📥 Generar y Descargar todos los gráficos en Word (.docx)"):
+            st.subheader("Exportar Reporte de Gráficos")
+            if st.button("Generar y Descargar todos los gráficos en Word (.docx)"):
                 doc = Document()
                 doc.add_heading("Reporte de Gráficos de Infiltración", 0)
                 doc.add_paragraph("Resultados de ensayos con Tensiómetro de Disco.")
@@ -581,11 +596,11 @@ if len(diccionario_datos) > 0:
                         df_h["Tiempo_min"][1:],
                         df_h["Vel_Infiltracion_cm_h"][1:],
                         marker="o",
-                        color="#0284C7",
+                        color="#4A6584",
                         linestyle="",
                         label="Observados",
                     )
-                    ax_v.plot(datos["t_fit"], datos["v_fit"], color="#0F172A", linestyle="-", linewidth=2)
+                    ax_v.plot(datos["t_fit"], datos["v_fit"], color="#1E293B", linestyle="-", linewidth=2)
                     ax_v.axhline(
                         y=ib_h,
                         color="#DC2626",
@@ -613,7 +628,7 @@ if len(diccionario_datos) > 0:
                         df_h["Tiempo_min"],
                         df_h["I_acumulada_cm"],
                         marker="s",
-                        color="#0369A1",
+                        color="#364D68",
                         linewidth=2,
                         label="Acumulada",
                     )
@@ -639,7 +654,7 @@ if len(diccionario_datos) > 0:
                 word_io.seek(0)
 
                 st.download_button(
-                    label="📥 Click aquí para descargar el archivo Word (.docx)",
+                    label="Click aquí para descargar el archivo Word (.docx)",
                     data=word_io,
                     file_name="reporte_graficos_infiltracion.docx",
                     mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -663,11 +678,11 @@ if len(diccionario_datos) > 0:
                     df_h["Tiempo_min"][1:],
                     df_h["Vel_Infiltracion_cm_h"][1:],
                     marker="o",
-                    color="#0284C7",
+                    color="#4A6584",
                     linestyle="",
                     label="Valores observados ($i_i$)",
                 )
-                ax.plot(t_fit, v_fit, color="#0F172A", linestyle="-", linewidth=2)
+                ax.plot(t_fit, v_fit, color="#1E293B", linestyle="-", linewidth=2)
                 ax.axhline(
                     y=ib_h,
                     color="#DC2626",
@@ -679,12 +694,12 @@ if len(diccionario_datos) > 0:
                 ax.set_xlim(left=0)
                 ax.set_ylim(bottom=0)
 
-                ax.set_xlabel("Tiempo (minutos)", fontweight="bold", color="#0369A1")
-                ax.set_ylabel("Velocidad (cm/h)", fontweight="bold", color="#0369A1")
+                ax.set_xlabel("Tiempo (minutos)", fontweight="bold", color="#364D68")
+                ax.set_ylabel("Velocidad (cm/h)", fontweight="bold", color="#364D68")
                 ax.set_title(
                     f"Muestra {hoja} - {datos['clase'].split(' (')[0]} {datos['icono']}",
                     fontweight="bold",
-                    color="#0369A1",
+                    color="#364D68",
                 )
                 ax.grid(True, linestyle=":", alpha=0.6)
                 ax.legend()
@@ -704,7 +719,7 @@ if len(diccionario_datos) > 0:
                     df_h["Tiempo_min"],
                     df_h["I_acumulada_cm"],
                     marker="s",
-                    color="#0369A1",
+                    color="#364D68",
                     linewidth=2,
                     label="Infiltración Acumulada ($I$)",
                 )
@@ -712,9 +727,9 @@ if len(diccionario_datos) > 0:
                 ax.set_xlim(left=0)
                 ax.set_ylim(bottom=0)
 
-                ax.set_xlabel("Tiempo (minutos)", fontweight="bold", color="#0369A1")
-                ax.set_ylabel("Lámina Acumulada (cm)", fontweight="bold", color="#0369A1")
-                ax.set_title(f"Curva Acumulada - Muestra {hoja}", fontweight="bold", color="#0369A1")
+                ax.set_xlabel("Tiempo (minutos)", fontweight="bold", color="#364D68")
+                ax.set_ylabel("Lámina Acumulada (cm)", fontweight="bold", color="#364D68")
+                ax.set_title(f"Curva Acumulada - Muestra {hoja}", fontweight="bold", color="#364D68")
                 ax.grid(True, linestyle=":", alpha=0.6)
                 ax.legend()
                 st.pyplot(fig)
@@ -722,9 +737,9 @@ if len(diccionario_datos) > 0:
 
     except Exception as e:
         with tab_resumen:
-            st.error(f"❌ Ocurrió un error al procesar los datos: {e}")
+            st.error(f"Ocurrió un error al procesar los datos: {e}")
 else:
     with tab_resumen:
         st.info(
-            "👈 Seleccione el método de ingreso, cargue el archivo Excel o complete la tabla manual en la pestaña Carga de datos; desde aquí también podrá exportar los CSV y el Word (.docx)."
+            "Seleccione el método de ingreso, cargue el archivo Excel o complete la tabla manual en la pestaña Carga de datos; desde aquí también podrá exportar los CSV y el Word (.docx)."
         )
